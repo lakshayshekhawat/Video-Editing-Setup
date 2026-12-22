@@ -1,0 +1,50 @@
+{
+  "id": "fft-build",
+  "builtin": true,
+  "name": "Screen & Demo Build",
+  "description": "Clean screen & project showcase with dark-strip high-contrast captions and structured paper/card callouts.",
+  "palette": {
+    "bg": "#0a0c12",
+    "primaryText": "#FFFFFF",
+    "accent": "#FFD400",
+    "outline": "#000000",
+    "cardBg": "#efe9dc",
+    "cardText": "#17130e",
+    "cardBorder": "#f26a1b"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "dark-strip",
+    "captionPosition": "lower-third",
+    "captionSizePx": 50
+  },
+  "pacing": {
+    "hookDurationSec": 1.8,
+    "minShotSec": 1.8,
+    "maxShotSec": 3.6,
+    "punchIn": true,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "paper-grid",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.2
+  },
+  "rules": [
+    "Seat captions in a dark translucent strip so text stays readable over screens",
+    "Do not over-saturate UI/screen captures"
+  ]
+}

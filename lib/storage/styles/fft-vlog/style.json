@@ -1,0 +1,50 @@
+{
+  "id": "fft-vlog",
+  "builtin": true,
+  "name": "Fast Day Vlog",
+  "description": "Quick 1.0–1.5s hard cuts across mixed clips and photos with minimal paper stamps and clean captions.",
+  "palette": {
+    "bg": "#0b0d10",
+    "primaryText": "#FFFFFF",
+    "accent": "#FFD400",
+    "outline": "#000000",
+    "cardBg": "#efe9dc",
+    "cardText": "#17130e",
+    "cardBorder": "#f26a1b"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "outline",
+    "captionPosition": "lower-third",
+    "captionSizePx": 50
+  },
+  "pacing": {
+    "hookDurationSec": 1.6,
+    "minShotSec": 1,
+    "maxShotSec": 1.8,
+    "punchIn": true,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "paper-grid",
+    "types": [
+      "hook",
+      "chapter",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.08:saturation=1.18:gamma=0.98",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.25
+  },
+  "rules": [
+    "Fast 1.0–1.5s hard cuts across varied moments",
+    "Leave breathing room on scenic B-roll and photo beats",
+    "Abrupt loop ending on final beat"
+  ]
+}

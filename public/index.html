@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Reel Studio — Local AI Reel Maker</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23151923'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23ffd400'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Reel Studio</span>
+      </div>
+      <nav class="tabs" role="tablist" aria-label="What are you making?">
+        <span class="tab-group-label" aria-hidden="true">Video</span>
+        <button id="tab-reel" class="tab active" data-tab="reel" role="tab" aria-selected="true" aria-controls="view-create">Reel</button>
+        <button id="tab-ai-video" class="tab" data-tab="ai-video" role="tab" aria-selected="false" aria-controls="view-create" tabindex="-1">AI Video</button>
+        <button id="tab-paper-cut" class="tab" data-tab="paper-cut" role="tab" aria-selected="false" aria-controls="view-create" tabindex="-1">Paper-Cut</button>
+        <span class="tab-sep" aria-hidden="true"></span>
+        <span class="tab-group-label" aria-hidden="true">Image</span>
+        <button id="tab-carousel" class="tab" data-tab="carousel" role="tab" aria-selected="false" aria-controls="view-create" tabindex="-1">Carousel</button>
+        <button id="tab-post" class="tab" data-tab="post" role="tab" aria-selected="false" aria-controls="view-create" tabindex="-1">Post</button>
+        <span class="tab-sep" aria-hidden="true"></span>
+        <button id="tab-styles" class="tab" data-tab="styles" role="tab" aria-selected="false" aria-controls="view-styles" tabindex="-1">Styles</button>
+      </nav>
+      <div class="top-actions">
+        <div class="page-switch">
+          <label for="page-select" class="visually-hidden">Instagram page</label>
+          <select id="page-select" title="Which Instagram page you're working on">
+            <option value="">All pages</option>
+          </select>
+          <button type="button" id="btn-manage-pages" class="btn btn-sm btn-ghost" aria-haspopup="dialog">Pages</button>
+        </div>
+        <button id="btn-settings" class="status-pill" title="AI engine settings" aria-haspopup="dialog">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="engine-status-text">Checking engine…</span>
+        </button>
+      </div>
+    </header>
+
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+    <!-- CREATION WORKSPACE (Reel / Carousel / Post / AI Video / Paper-Cut) -->
+    <main id="view-create" class="workspace active" role="tabpanel">
+      <aside class="sidebar" aria-labelledby="sidebar-heading">
+        <div class="sidebar-head">
+          <h2 id="sidebar-heading">Your Reels</h2>
+          <button id="btn-new-project" class="btn btn-sm btn-accent">+ New</button>
+        </div>
+        <div id="project-list" class="item-list"></div>
+      </aside>
+
+      <section id="create-empty" class="card create-empty" aria-labelledby="create-empty-title">
+        <h2 id="create-empty-title">Nothing here yet</h2>
+        <p id="create-empty-text" class="muted">Start a new one. Your script, clips and voice stay with it until you delete it.</p>
+        <button type="button" id="btn-empty-new" class="btn btn-primary">Create a reel</button>
+      </section>
+
+      <section class="editor-col" aria-label="Editor">
+        <!-- Media (photo/video styles on Reel / Carousel / Post; optional on Paper-Cut) -->
+        <section id="card-media-upload" class="card" aria-labelledby="media-card-heading">
+          <div class="card-head">
+            <h2 id="media-card-heading">Clips &amp; photos</h2>
+            <div class="inline-actions">
+              <label id="wrap-input-visual" class="btn btn-sm btn-ghost">
+                + Clips / Photos
+                <input id="input-visual" class="visually-hidden" type="file" multiple accept="video/*,image/*" />
+              </label>
+              <label id="wrap-input-vo" class="btn btn-sm btn-ghost">
+                + Voiceover
+                <input id="input-vo" class="visually-hidden" type="file" accept="audio/*" />
+              </label>
+              <button type="button" id="btn-open-recorder-1" class="btn btn-sm btn-ghost">🎙 Record voice</button>
+              <label id="wrap-input-music" class="btn btn-sm btn-ghost">
+                + Music
+                <input id="input-music" class="visually-hidden" type="file" accept="audio/*" />
+              </label>
+            </div>
+          </div>
+
+          <div id="media-dropzone" class="dropzone">
+            <p id="dropzone-title"><strong>Drag &amp; drop</strong> your video clips, pictures, voiceover, or music here</p>
+            <span class="muted">Files are copied into this project. Your originals aren't touched.</span>
+          </div>
+
+          <div id="media-grid" class="media-grid"></div>
+        </section>
+
+        <!-- Character-only stage (AI Video or Scrapbook Character style) -->
+        <section id="card-character-stage" class="card hidden" aria-labelledby="char-stage-heading">
+          <div class="card-head">
+            <h2 id="char-stage-heading">Characters</h2>
+            <div id="char-audio-actions" class="inline-actions">
+              <label class="btn btn-sm btn-ghost">
+                + Voiceover
+                <input id="input-char-vo" class="visually-hidden" type="file" accept="audio/*" />
+              </label>
+              <button type="button" id="btn-open-recorder-2" class="btn btn-sm btn-ghost">🎙 Record voice</button>
+            </div>
+          </div>
+          <p id="char-stage-desc" class="muted card-lede">
+            Uses only your animated characters in a dark navy low-poly 3D studio — kept completely separate from your live photos.
+          </p>
+          <div id="char-roster-grid" class="chars-wrap chars-wrap--flush"></div>
+          <div id="ai-voice-profiles" class="voice-profiles hidden">
+            <div class="voice-chip"><strong>Lakshay</strong><span>Warm Indian male, conversational (frustrated on problems, calm on fix, friendly at end)</span></div>
+            <div class="voice-chip"><strong>Claude</strong><span>Flat deadpan monotone, lower &amp; slower, dry pauses before punchlines</span></div>
+            <div class="voice-chip"><strong>Announcement</strong><span>Clear neutral smart-speaker notification voice (e.g. &ldquo;PM has a question for you&rdquo;)</span></div>
+          </div>
+          <div id="char-media-grid" class="media-grid"></div>
+        </section>
+
+        <!-- Style picker (Reel / Carousel / Post) -->
+        <section id="card-style-picker" class="card" aria-labelledby="style-picker-heading">
+          <div class="card-head">
+            <h2 id="style-picker-heading">Style</h2>
+            <div class="inline-actions">
+              <button type="button" id="btn-change-style" class="btn btn-sm btn-ghost" aria-expanded="false" aria-controls="style-picker">Change style</button>
+              <button id="btn-go-style-builder" class="link-btn">+ New style from reference reels</button>
+            </div>
+          </div>
+          <div id="style-picker" class="style-grid" role="radiogroup" aria-labelledby="style-picker-heading"></div>
+        </section>
+
+        <section class="card" aria-labelledby="options-card-heading">
+          <div class="card-head">
+            <h2 id="options-card-heading">Script &amp; options</h2>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Title</span>
+              <input id="proj-title" type="text" placeholder="e.g., Morning Gym Session" />
+            </label>
+            <label class="field">
+              <span>Instagram page</span>
+              <select id="proj-page">
+                <option value="">No page</option>
+              </select>
+            </label>
+            <label class="field hidden" id="field-character">
+              <span id="field-character-label">Animated Cast</span>
+              <select id="proj-character">
+                <option value="both">Lakshay &amp; Claude</option>
+                <option value="lakshay">Lakshay Only</option>
+                <option value="claude">Claude Only</option>
+                <option value="none">None (Pure Paper-Cutouts)</option>
+              </select>
+            </label>
+
+            <div class="field field-full" id="field-script-idea">
+              <div class="rec-header">
+                <label for="proj-idea">Rough idea <span class="field-hint">— AI turns it into a script for this format</span></label>
+                <button type="button" id="btn-generate-script" class="btn btn-sm btn-accent">✨ Write script from idea</button>
+              </div>
+              <textarea id="proj-idea" rows="2" placeholder="e.g. I run 6 AI agents at once and built a hook so they notify me out loud when they need me"></textarea>
+              <small id="script-gen-status" class="muted field-status" aria-live="polite"></small>
+            </div>
+            <label class="field field-full">
+              <span id="story-label">Story / What is this reel about? (optional)</span>
+              <textarea id="proj-story" rows="2" placeholder="Describe the vibe, key moments, or hook idea in plain English..."></textarea>
+            </label>
+
+            <label class="field" id="field-audio-mode">
+              <span>Audio &amp; narration</span>
+              <select id="proj-audio-mode">
+                <option value="auto">Auto (detect from uploads)</option>
+                <option value="talking">Use talking audio in my clips</option>
+                <option value="voiceover">Use my uploaded voiceover</option>
+                <option value="music">Music + text cards (no speaking)</option>
+                <option value="tts">Generate AI voiceover automatically</option>
+                <option value="hybrid">Hybrid (My Recorded Lines + AI Voices)</option>
+              </select>
+            </label>
+            <div class="field hidden" id="field-voice">
+              <div class="rec-header">
+                <label for="proj-voice">Narrator voice</label>
+                <button type="button" id="btn-open-clone-1" class="link-btn" aria-haspopup="dialog">🧬 Clone my voice</button>
+              </div>
+              <div class="voice-row">
+                <select id="proj-voice"></select>
+                <button type="button" id="btn-preview-voice" class="btn btn-sm btn-ghost">▶ Preview</button>
+              </div>
+              <audio id="voice-preview-audio" hidden></audio>
+            </div>
+            <div class="field field-full hidden" id="field-ai-cast-voices">
+              <div class="rec-header">
+                <span>AI cast &amp; narration voices</span>
+                <button type="button" id="btn-open-clone-2" class="link-btn" aria-haspopup="dialog">🧬 Clone my voice</button>
+              </div>
+              <div class="ai-cast-voice-grid">
+                <div class="ai-voice-slot">
+                  <label for="proj-voice-lakshay">Lakshay / your character</label>
+                  <div class="voice-row">
+                    <select id="proj-voice-lakshay"></select>
+                    <button type="button" id="btn-prev-lakshay" class="btn btn-sm btn-ghost">▶ Preview</button>
+                  </div>
+                </div>
+                <div class="ai-voice-slot">
+                  <label for="proj-voice-claude">Claude</label>
+                  <div class="voice-row">
+                    <select id="proj-voice-claude"></select>
+                    <button type="button" id="btn-prev-claude" class="btn btn-sm btn-ghost">▶ Preview</button>
+                  </div>
+                </div>
+                <div class="ai-voice-slot">
+                  <label for="proj-voice-ann">Announcement / narration</label>
+                  <div class="voice-row">
+                    <select id="proj-voice-ann"></select>
+                    <button type="button" id="btn-prev-ann" class="btn btn-sm btn-ghost">▶ Preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="field field-full hidden" id="field-voice-hybrid">
+              <div class="rec-header">
+                <div>
+                  <span>Voice, line by line</span>
+                  <small class="rec-badge is-ready">Record your lines, pick AI voices for the rest</small>
+                </div>
+                <div class="inline-actions inline-actions--center">
+                  <select id="hyb-mic-select" class="mic-select" aria-label="Microphone"><option value="">Default microphone</option></select>
+                  <canvas id="hyb-meter" class="rec-meter" width="120" height="26" aria-hidden="true"></canvas>
+                  <button type="button" id="btn-refresh-hybrid-lines" class="btn btn-sm btn-ghost">↻ Sync lines from script</button>
+                </div>
+              </div>
+              <div id="hybrid-lines-list" class="hybrid-lines-list"></div>
+            </div>
+            <div class="field field-full hidden" id="field-voice-recorder">
+              <div class="rec-header">
+                <div>
+                  <span>Record or upload your voiceover</span>
+                  <small id="rec-active-badge" class="rec-badge">No custom voiceover set yet</small>
+                </div>
+                <div class="inline-actions inline-actions--center">
+                  <select id="rec-mic-select" class="mic-select" aria-label="Microphone"><option value="">Default microphone</option></select>
+                  <label class="btn btn-sm btn-ghost">
+                    ↑ Upload audio file
+                    <input id="input-rec-upload" class="visually-hidden" type="file" accept="audio/*" />
+                  </label>
+                </div>
+              </div>
+              <div class="voice-recorder-box">
+                <div class="rec-controls">
+                  <button type="button" id="btn-rec-start" class="btn btn-sm btn-rec">● Record</button>
+                  <button type="button" id="btn-rec-pause" class="btn btn-sm btn-ghost" disabled>❚❚ Pause</button>
+                  <button type="button" id="btn-rec-stop" class="btn btn-sm btn-ghost" disabled>■ Stop</button>
+                  <span id="rec-timer" class="rec-timer" aria-live="off">00:00</span>
+                  <canvas id="rec-meter" class="rec-meter" width="200" height="28" aria-hidden="true"></canvas>
+                  <span id="rec-status" class="muted rec-status-txt" aria-live="polite">Ready to record</span>
+                </div>
+                <div id="rec-playback-bar" class="rec-playback-bar hidden">
+                  <button type="button" id="btn-rec-play" class="btn btn-sm btn-ghost">▶ Play</button>
+                  <audio id="rec-audio-player" controls></audio>
+                  <button type="button" id="btn-rec-clear" class="btn btn-sm btn-ghost">↻ Re-record</button>
+                  <a id="btn-rec-download" class="btn btn-sm btn-ghost hidden" download="voice-recording.wav">⬇ Download</a>
+                  <button type="button" id="btn-rec-use" class="btn btn-sm btn-accent">✓ Use in video</button>
+                </div>
+                <div id="rec-polish-bar" class="polish-bar hidden">
+                  <label class="polish-chk"><input type="checkbox" id="rec-pol-punch" checked /> Studio punch &amp; pause tightening</label>
+                  <label class="polish-num">Speed <input type="range" id="rec-pol-speed" min="0.9" max="1.25" step="0.05" value="1.0" /> <span id="rec-pol-speed-val">1.00x</span></label>
+                  <label class="polish-num">Trim start (s) <input type="number" id="rec-pol-ss" min="0" max="10" step="0.1" value="0" /></label>
+                  <label class="polish-num">Trim end (s) <input type="number" id="rec-pol-se" min="0" max="10" step="0.1" value="0" /></label>
+                  <button type="button" id="btn-rec-pol-apply" class="btn btn-sm btn-accent">✓ Apply &amp; Play</button>
+                  <button type="button" id="btn-rec-pol-reset" class="btn btn-sm btn-ghost">↺ Reset</button>
+                </div>
+              </div>
+            </div>
+            <label class="field hidden" id="field-paper-theme">
+              <span>Paper colour theme</span>
+              <select id="proj-paper-theme">
+                <option value="builder-kraft">Builder Kraft &amp; Ink (Default)</option>
+                <option value="dark-terminal">Dark Terminal Grid</option>
+                <option value="editorial-cream">Warm Editorial</option>
+                <option value="pastel-scrapbook">Pastel Scrapbook</option>
+                <option value="custom">Custom Colors...</option>
+              </select>
+            </label>
+            <label class="field hidden" id="field-paper-layout">
+              <span>Paper &amp; grid layout</span>
+              <select id="proj-paper-layout">
+                <option value="auto-mix">Auto Mix (All Layouts)</option>
+                <option value="tech-grid">Grid &amp; Clipboard Focus</option>
+                <option value="kraft-poster">Kraft &amp; Stamp Posters</option>
+                <option value="collage">Full Scrapbook Collage</option>
+              </select>
+            </label>
+            <div class="field field-full hidden" id="field-paper-colors">
+              <span>Custom paper colours</span>
+              <div class="color-row">
+                <label class="color-chip"><span>Paper</span><input type="color" id="pc-color-bg" value="#f3ede3" /></label>
+                <label class="color-chip"><span>Card</span><input type="color" id="pc-color-card" value="#fffdf9" /></label>
+                <label class="color-chip"><span>Accent</span><input type="color" id="pc-color-accent" value="#f97316" /></label>
+                <label class="color-chip"><span>Text Ink</span><input type="color" id="pc-color-text" value="#111827" /></label>
+              </div>
+            </div>
+            <label class="field">
+              <span>Caption language</span>
+              <select id="proj-language">
+                <option value="english">English</option>
+                <option value="hinglish">Hinglish (Roman script)</option>
+              </select>
+            </label>
+            <div class="field field-full" id="field-captions">
+              <span>On-video captions</span>
+              <label class="check"><input type="checkbox" id="cap-on" checked /> Show captions on the video</label>
+              <div id="cap-controls" class="cap-controls">
+                <div class="cap-settings">
+                  <label class="field">
+                    <span>Font</span>
+                    <select id="cap-font">
+                      <option value="style">Style default</option>
+                      <option value="montserrat">Montserrat</option>
+                      <option value="impact">Impact</option>
+                      <option value="arial-black">Arial Black</option>
+                      <option value="bahnschrift">Bahnschrift</option>
+                      <option value="segoe-black">Segoe UI Black</option>
+                      <option value="trebuchet">Trebuchet</option>
+                      <option value="georgia">Georgia</option>
+                      <option value="comic">Comic Sans</option>
+                    </select>
+                  </label>
+                  <div class="color-row">
+                    <label class="color-chip"><span>Text</span><input type="color" id="cap-text" value="#ffffff" /></label>
+                    <label class="color-chip" id="cap-hl-chip"><span>Highlight word</span><input type="color" id="cap-hl" value="#ffd400" /></label>
+                    <label class="color-chip"><span>Outline</span><input type="color" id="cap-outline" value="#000000" /></label>
+                  </div>
+                  <button type="button" id="cap-reset" class="link-btn cap-reset">Reset to the style's look</button>
+                </div>
+                <div class="cap-sample" aria-label="Caption sample">
+                  <p id="cap-sample-line" class="cap-sample-line">this is how your <span class="cap-sample-hl">captions</span> look</p>
+                </div>
+              </div>
+              <small id="cap-off-note" class="muted field-status hidden">Captions are off. The next frames and draft will have no spoken-word captions.</small>
+            </div>
+            <label class="field" id="field-duration">
+              <span>Target length</span>
+              <select id="proj-duration">
+                <option value="15">15 seconds</option>
+                <option value="25" selected>25 seconds</option>
+                <option value="35">35 seconds</option>
+                <option value="45">45 seconds</option>
+              </select>
+              <small id="duration-est-pill" class="muted field-status"></small>
+            </label>
+            <label class="field hidden" id="field-slides">
+              <span>Number of slides</span>
+              <select id="proj-slides">
+                <option value="3">3 slides</option>
+                <option value="4" selected>4 slides</option>
+                <option value="5">5 slides</option>
+                <option value="6">6 slides</option>
+              </select>
+            </label>
+            <details class="extras field-full" id="field-extras">
+              <summary>On-screen extras <span class="field-hint">— series day and highlight stat (optional)</span></summary>
+              <div class="form-grid">
+                <label class="field" id="field-day">
+                  <span>Day #</span>
+                  <input id="proj-day" type="text" placeholder="e.g., 14" />
+                </label>
+                <label class="field" id="field-stat">
+                  <span>Key stat</span>
+                  <input id="proj-stat" type="text" placeholder="e.g., 140 KG" />
+                </label>
+              </div>
+            </details>
+          </div>
+          <div class="generate-bar">
+            <button id="btn-generate-draft" class="btn btn-primary">Preview 4 Main Frames</button>
+            <span id="active-provider-note" class="muted"></span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="preview-col" aria-label="Preview">
+        <div class="card preview-card">
+          <div class="card-head">
+            <h2>Preview</h2>
+            <span id="proj-status-badge" class="badge">Draft</span>
+          </div>
+
+          <div id="job-panel" class="job-panel hidden" aria-live="polite">
+            <div class="job-top">
+              <strong id="job-stage">Working...</strong>
+              <span id="job-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-labelledby="job-stage" aria-valuemin="0" aria-valuemax="100">
+              <div id="job-progress-fill" class="progress-fill"></div>
+            </div>
+            <details class="job-log-wrap">
+              <summary>Details</summary>
+              <pre id="job-log" class="job-log"></pre>
+            </details>
+          </div>
+
+          <div id="frames-gate" class="frames-gate hidden">
+            <button type="button" id="btn-toggle-frames" class="link-btn frames-toggle hidden" aria-expanded="false">Show the 4 key frames</button>
+            <p id="frames-gate-note" class="muted frames-note">Confirm these 4 key frames look right before rendering the video:</p>
+            <div id="frames-grid" class="frames-grid"></div>
+            <div id="slide-downloads" class="download-row download-row--wrap hidden"></div>
+            <div id="confirm-bar" class="confirm-bar">
+              <button id="btn-confirm-render" class="btn btn-accent">Confirm Frames &amp; Render Draft</button>
+            </div>
+          </div>
+
+          <div id="phone-frame" class="phone-frame">
+            <div id="empty-preview" class="empty-preview">
+              <p>Click <strong>Preview 4 Main Frames</strong> to inspect your reel layout before rendering.</p>
+            </div>
+            <video id="preview-video" class="hidden" controls playsinline></video>
+          </div>
+
+          <div id="card-post-actions" class="post-actions hidden">
+            <div id="export-actions" class="export-actions hidden">
+              <div class="download-row">
+                <a id="dl-video" class="btn btn-sm btn-ghost hidden" download>⬇ Video</a>
+                <a id="dl-cover" class="btn btn-sm btn-ghost hidden" download>⬇ Cover</a>
+              </div>
+              <button id="btn-export-final" class="btn btn-ghost">Render final HD + cover</button>
+            </div>
+
+            <div id="caption-box" class="caption-box hidden">
+              <label class="field" for="proj-caption">
+                <span>Post caption <span class="muted">(to paste into Instagram)</span></span>
+              </label>
+              <textarea id="proj-caption" rows="3" placeholder="Write the caption you'll post with this…"></textarea>
+              <div class="inline-actions">
+                <button type="button" id="btn-copy-caption" class="btn btn-sm btn-ghost">Copy caption</button>
+              </div>
+            </div>
+
+            <div id="revise-box" class="revise-box hidden">
+              <label class="field" for="revise-input">
+                <span>Want changes? Describe them in plain English</span>
+              </label>
+              <textarea id="revise-input" rows="1" placeholder="e.g., Make it faster, change the closing line to…"></textarea>
+              <div class="inline-actions">
+                <button id="btn-revise" class="btn btn-sm btn-ghost">Update frames</button>
+                <button id="btn-revise-draft" class="btn btn-sm btn-ghost">Update draft video</button>
+              </div>
+            </div>
+
+            <div id="discard-row" class="discard-row hidden">
+              <span class="muted">Not happy with this version?</span>
+              <div class="inline-actions">
+                <button type="button" id="btn-discard-rebuild" class="btn btn-sm btn-ghost">Discard &amp; make a new one</button>
+                <button type="button" id="btn-discard" class="btn btn-sm btn-ghost btn-danger-quiet">Discard</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- STYLES -->
+    <main id="view-styles" class="workspace" role="tabpanel" aria-labelledby="tab-styles">
+      <aside class="sidebar" aria-labelledby="saved-styles-heading">
+        <div class="sidebar-head">
+          <h2 id="saved-styles-heading">Saved styles</h2>
+        </div>
+        <div id="saved-style-list" class="item-list"></div>
+      </aside>
+
+      <section class="editor-col" aria-label="Style editor">
+        <section class="card" aria-labelledby="new-style-heading">
+          <div class="card-head">
+            <h2 id="new-style-heading">New style from reference reels</h2>
+          </div>
+          <div class="form-grid">
+            <label class="field">
+              <span>Style name</span>
+              <input id="style-name-input" type="text" placeholder="e.g., Fast Gym Cinematic" />
+            </label>
+            <label class="field field-full">
+              <span>What do you like about these reels? (optional)</span>
+              <textarea id="style-notes-input" rows="2" placeholder="e.g., Fast 1.2s cuts, bold yellow captions in the center, warm film look..."></textarea>
+            </label>
+          </div>
+
+          <div class="split-upload">
+            <div class="upload-box">
+              <div class="upload-head">
+                <strong>Reference reels</strong>
+                <label class="btn btn-sm btn-ghost">
+                  + Add reels
+                  <input id="input-ref-reels" class="visually-hidden" type="file" multiple accept="video/*,image/*" />
+                </label>
+              </div>
+              <p class="muted">Upload 1–3 reels whose pacing, look, and text style you want to learn.</p>
+              <ul id="ref-reels-list" class="file-pills"></ul>
+            </div>
+
+            <div class="upload-box">
+              <div class="upload-head">
+                <strong>Brand materials (optional)</strong>
+                <label class="btn btn-sm btn-ghost">
+                  + Add materials
+                  <input id="input-ref-materials" class="visually-hidden" type="file" multiple accept="image/*,audio/*" />
+                </label>
+              </div>
+              <p class="muted">Logo image, colour screenshots, or a background music track.</p>
+              <ul id="ref-materials-list" class="file-pills"></ul>
+            </div>
+          </div>
+
+          <div class="generate-bar">
+            <button id="btn-analyze-style" class="btn btn-primary">Analyze reels &amp; build style</button>
+            <span id="style-analyze-status" class="muted"></span>
+          </div>
+
+          <div id="style-job-panel" class="job-panel hidden" aria-live="polite">
+            <div class="job-top">
+              <strong id="style-job-stage">Analyzing...</strong>
+              <span id="style-job-pct">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-labelledby="style-job-stage" aria-valuemin="0" aria-valuemax="100">
+              <div id="style-job-fill" class="progress-fill"></div>
+            </div>
+            <details class="job-log-wrap">
+              <summary>Details</summary>
+              <pre id="style-job-log" class="job-log"></pre>
+            </details>
+          </div>
+        </section>
+
+        <section id="style-blueprint-card" class="card hidden" aria-labelledby="bp-heading">
+          <div class="card-head">
+            <h2 id="bp-heading">Review &amp; save style</h2>
+            <button id="btn-save-style" class="btn btn-primary">Save to library</button>
+          </div>
+          <div class="form-grid">
+            <label class="field field-full">
+              <span>Description</span>
+              <input id="bp-desc" type="text" />
+            </label>
+            <label class="field">
+              <span>Accent colour</span>
+              <input id="bp-accent" type="color" />
+            </label>
+            <label class="field">
+              <span>Card background</span>
+              <input id="bp-card-bg" type="color" />
+            </label>
+            <label class="field">
+              <span>Card text colour</span>
+              <input id="bp-card-text" type="color" />
+            </label>
+            <label class="field">
+              <span>Card border colour</span>
+              <input id="bp-card-border" type="color" />
+            </label>
+            <label class="field">
+              <span>Caption style</span>
+              <select id="bp-caption-style">
+                <option value="outline">Bold Outline</option>
+                <option value="dark-strip">Dark Translucent Strip</option>
+                <option value="pill">Rounded Pill</option>
+                <option value="tape-top">Pink Masking Tape (Top)</option>
+                <option value="clean">Clean Shadow</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Card look</span>
+              <select id="bp-card-variant">
+                <option value="paper-grid">Cream Paper Grid</option>
+                <option value="dark-glass">Dark Frosted Glass</option>
+                <option value="clean-editorial">Clean Editorial</option>
+                <option value="scrapbook-sticker">Scrapbook Sticker &amp; Tape (Photos)</option>
+                <option value="scrapbook-sticker-character">Scrapbook Sticker &amp; Tape (Character)</option>
+                <option value="gemini-pack-3d">Low-Poly 3D Studio (AI Video Only)</option>
+                <option value="bold-minimal">Bold Minimal</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Shortest shot (sec)</span>
+              <input id="bp-min-shot" type="number" step="0.1" min="0.6" max="5" />
+            </label>
+            <label class="field">
+              <span>Longest shot (sec)</span>
+              <input id="bp-max-shot" type="number" step="0.1" min="1.0" max="10" />
+            </label>
+          </div>
+          <div id="bp-rules-wrap" class="rules-wrap"></div>
+          <div id="bp-chars-wrap" class="chars-wrap hidden"></div>
+        </section>
+      </section>
+
+      <aside class="preview-col" aria-label="Style preview">
+        <div class="card preview-card">
+          <div class="card-head">
+            <h2>Style preview</h2>
+            <div id="preview-toggle-wrap" class="preview-toggle" role="group" aria-label="Preview background">
+              <button id="btn-mock-photo" class="btn btn-sm btn-accent" type="button" aria-pressed="true">Photo</button>
+              <button id="btn-mock-clip" class="btn btn-sm btn-ghost" type="button" aria-pressed="false">Clip</button>
+            </div>
+          </div>
+          <div id="style-live-preview" class="style-mock-phone">
+            <img id="mock-bg-img" class="mock-bg" src="/sample/sample-photo.jpg" alt="Sample photo" />
+            <video id="mock-bg-video" class="mock-bg hidden" src="/sample/sample-clip.mp4" loop muted playsinline></video>
+            <div id="mock-studio-bg" class="mock-studio-bg hidden">
+              <div class="mock-studio-monitors"><span></span><span></span></div>
+              <div class="mock-studio-desk"></div>
+            </div>
+            <div class="mock-scrim"></div>
+            <img id="mock-char-img" class="mock-char-preview hidden" alt="" />
+            <img id="mock-char-img-2" class="mock-char-preview-2 hidden" alt="" />
+            <div class="mock-overlay">
+              <div class="mock-card" id="mock-card">
+                <div class="mock-kicker" id="mock-kicker">DAY 14 · TRAINING</div>
+                <div class="mock-title" id="mock-title">BACK IN THE GYM <span id="mock-hl">DAY 14</span></div>
+              </div>
+              <div class="mock-caption" id="mock-caption">
+                <span>WATCH HOW THIS</span> <span id="mock-cap-hl">REEL</span> <span>CUTS</span>
+              </div>
+            </div>
+          </div>
+          <div id="mock-meta" class="muted mock-meta">Select any saved style on the left to preview it.</div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- INSTAGRAM PAGES -->
+    <div id="pages-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pages-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card modal-card--wide">
+        <div class="card-head">
+          <h2 id="pages-title">Instagram pages</h2>
+          <button type="button" id="btn-close-pages" class="btn btn-sm btn-ghost">Close</button>
+        </div>
+        <p class="muted modal-body">Each page keeps its own handle, accent colour, default style, language and caption footer. New projects start with the page's settings. Reel Studio only exports files; you post to Instagram yourself.</p>
+        <div class="pages-layout">
+          <div>
+            <div id="pages-list" class="item-list"></div>
+            <button type="button" id="btn-page-new" class="btn btn-sm btn-ghost pages-add">+ Add a page</button>
+          </div>
+          <form id="page-form" class="page-form" novalidate>
+            <h3 id="page-form-title">New page</h3>
+            <div class="form-grid">
+              <label class="field">
+                <span>Page name</span>
+                <input id="page-name" type="text" maxlength="40" required placeholder="e.g., Fitness page" />
+              </label>
+              <label class="field">
+                <span>Instagram handle</span>
+                <input id="page-handle" type="text" maxlength="31" placeholder="@yourhandle" autocomplete="off" />
+              </label>
+              <label class="field">
+                <span>Accent colour <span class="muted">(captions and highlights)</span></span>
+                <span class="color-pair">
+                  <input id="page-accent" type="color" value="#8c84ff" />
+                  <label class="check"><input id="page-accent-on" type="checkbox" /> Use it</label>
+                </span>
+              </label>
+              <label class="field">
+                <span>Caption language</span>
+                <select id="page-language">
+                  <option value="english">English</option>
+                  <option value="hinglish">Hinglish (Roman script)</option>
+                </select>
+              </label>
+              <label class="field field-full">
+                <span>Default style <span class="muted">(Reel, Carousel and Post)</span></span>
+                <select id="page-style"><option value="">No default</option></select>
+              </label>
+              <label class="field field-full">
+                <span>Caption footer <span class="muted">(hashtags, sign-off; added to new posts)</span></span>
+                <textarea id="page-footer" rows="3" maxlength="1500" placeholder="#fitness #gymtok&#10;Follow for daily training"></textarea>
+              </label>
+            </div>
+            <p id="page-form-error" class="form-error hidden" role="alert"></p>
+            <div class="modal-actions">
+              <button type="button" id="btn-page-delete" class="btn btn-ghost btn-danger-quiet hidden">Delete page</button>
+              <button type="submit" id="btn-page-save" class="btn btn-primary">Save page</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="settings-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="card-head">
+          <h2 id="settings-title">AI engine settings</h2>
+          <button id="btn-close-settings" class="btn btn-sm btn-ghost">Close</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field field-full">
+            <span>Engine mode</span>
+            <select id="cfg-mode">
+              <option value="auto">Auto (Use Gemini Free API if key is set, fallback to Local Offline)</option>
+              <option value="gemini">Gemini API Only</option>
+              <option value="offline">100% Offline Local Only (No API Key)</option>
+            </select>
+          </label>
+          <label class="field field-full">
+            <span>Gemini API key (from Google AI Studio)</span>
+            <input id="cfg-api-key" type="password" autocomplete="off" placeholder="Paste your Gemini API key..." />
+            <small class="muted" id="cfg-key-hint">Never leaves your computer except when calling Gemini directly.</small>
+          </label>
+          <label class="field">
+            <span>Preferred Gemini model</span>
+            <input id="cfg-gemini-model" type="text" value="auto" placeholder="auto" />
+          </label>
+          <label class="field">
+            <span>Local Ollama model</span>
+            <input id="cfg-ollama-model" type="text" value="llama3.2:3b" />
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-test-key" class="btn btn-ghost">Test Gemini key</button>
+          <button id="btn-save-settings" class="btn btn-primary">Save settings</button>
+        </div>
+        <div id="settings-feedback" class="feedback-msg" role="status"></div>
+
+        <div class="engine-checks">
+          <h3>Voice pronunciation</h3>
+          <label class="field field-full" for="cfg-pronunciations">
+            <span>Say it like this <span class="muted">(one per line: word = how to say it; used for every AI voice, captions stay as written)</span></span>
+          </label>
+          <textarea id="cfg-pronunciations" rows="6" spellcheck="false" placeholder="hook.sh = hook dot S H&#10;Claude Code = Clawd Code&#10;fatfrybuilds = fat fry builds"></textarea>
+          <small class="muted">Code-style words are handled automatically: file names (notify.sh → "notify dot S H"), snake_case, camelCase, @handles and acronyms like CLI or API. Your list wins over these.</small>
+          <div class="modal-actions">
+            <button id="btn-save-pron" class="btn btn-ghost">Save pronunciations</button>
+          </div>
+          <div id="pron-feedback" class="feedback-msg" role="status"></div>
+        </div>
+
+        <div class="engine-checks">
+          <h3>Local tools detected on this PC</h3>
+          <div id="tools-checklist" class="tools-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DURATION PACE CONFIRMATION -->
+    <div id="duration-modal" class="modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="duration-title" aria-describedby="duration-modal-msg">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="card-head">
+          <h2 id="duration-title">Your script runs longer than the target</h2>
+        </div>
+        <p id="duration-modal-msg" class="modal-body"></p>
+        <div class="modal-actions modal-actions--wrap">
+          <button type="button" id="btn-dur-cancel" class="btn btn-ghost">Cancel and edit script</button>
+          <button type="button" id="btn-dur-keep" class="btn btn-ghost">Keep target anyway</button>
+          <button type="button" id="btn-dur-expand" class="btn btn-primary">Expand target &amp; continue</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLONE MY VOICE -->
+    <div id="clone-voice-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="clone-title">
+      <div class="modal-backdrop"></div>
+      <div class="modal-card">
+        <div class="card-head">
+          <h2 id="clone-title">Clone your voice (free, runs on this PC)</h2>
+          <button type="button" id="btn-close-clone" class="btn btn-sm btn-ghost">Close</button>
+        </div>
+        <p class="muted modal-body">
+          Record 10–15 seconds of you talking, in a quiet room, at the energy you use in your reels. Runs free and private on this PC.
+        </p>
+        <div class="clone-script">
+          <span class="clone-script-label">Read this out loud, naturally</span>
+          <p>"Okay so here's the thing nobody tells you. I tried this every single day for a week, and honestly, by day three I almost quit. But then something clicked, and I'm really glad I stuck with it."</p>
+          <ul class="clone-tips">
+            <li>Phone-distance from the mic, no music or fan in the background.</li>
+            <li>Only your voice: no other speakers, no reel audio.</li>
+            <li>Speak the way you do on camera. The clone copies the energy it hears.</li>
+          </ul>
+        </div>
+        <div class="form-grid form-grid--spaced">
+          <label class="field field-full">
+            <span>Voice name</span>
+            <input id="clone-name" type="text" value="My Cloned Voice" placeholder="e.g., Lakshay Energetic" />
+          </label>
+          <div class="field field-full">
+            <span>Voice sample (8–15 seconds works best)</span>
+            <div class="rec-controls">
+              <button type="button" id="btn-clone-rec" class="btn btn-sm btn-rec">● Record sample</button>
+              <button type="button" id="btn-clone-stop" class="btn btn-sm btn-ghost" disabled>■ Stop</button>
+              <label class="btn btn-sm btn-ghost">↑ Upload audio<input id="input-clone-file" class="visually-hidden" type="file" accept="audio/*" /></label>
+              <button type="button" id="btn-clone-use-latest" class="btn btn-sm btn-ghost hidden">Use latest recording</button>
+              <span id="clone-sample-status" class="muted" aria-live="polite">No sample selected yet</span>
+            </div>
+            <audio id="clone-ref-player" class="hidden clone-ref-player" controls></audio>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-create-clone" class="btn btn-primary" disabled>🧬 Create cloned voice</button>
+        </div>
+        <div id="clone-job-panel" class="job-panel hidden" aria-live="polite">
+          <div class="job-top">
+            <strong id="clone-job-stage">Cloning...</strong>
+            <span id="clone-job-pct">0%</span>
+          </div>
+          <div class="progress-track"><div id="clone-job-fill" class="progress-fill"></div></div>
+          <details class="job-log-wrap">
+            <summary>Details</summary>
+            <pre id="clone-job-log" class="job-log"></pre>
+          </details>
+        </div>
+        <div class="engine-checks">
+          <h3>Saved cloned voices</h3>
+          <div id="clone-list-wrap" class="hybrid-lines-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "id": "scrapbook-sticker",
+  "builtin": true,
+  "category": "standard",
+  "mediaMode": "media",
+  "name": "Scrapbook Sticker & Tape (Photos)",
+  "description": "Your actual photos & video clips framed with white die-cut sticker borders over patterned paper backdrops, pink tape captions, and coral headlines (no characters).",
+  "palette": {
+    "bg": "#ebe5db",
+    "primaryText": "#2f231b",
+    "accent": "#e25845",
+    "outline": "#ffffff",
+    "cardBg": "#f2b5ae",
+    "cardText": "#2f231b",
+    "cardBorder": "#ffffff"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "tape-top",
+    "captionPosition": "top",
+    "captionSizePx": 46
+  },
+  "pacing": {
+    "hookDurationSec": 1.8,
+    "minShotSec": 1.4,
+    "maxShotSec": 2.8,
+    "punchIn": false,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "scrapbook-sticker",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.04:saturation=1.08:gamma=1.02",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.22
+  },
+  "rules": [
+    "Frame your actual photos and clips as white-bordered die-cut stickers over patterned paper backdrops",
+    "Never place character stickers over your live photos",
+    "Place short captions on pink masking-tape strips near the top"
+  ]
+}

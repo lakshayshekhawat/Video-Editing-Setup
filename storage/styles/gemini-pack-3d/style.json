@@ -1,0 +1,53 @@
+{
+  "id": "gemini-pack-3d",
+  "builtin": true,
+  "category": "ai-video",
+  "mediaMode": "character",
+  "name": "Low-Poly 3D Studio (Gemini Pack)",
+  "description": "Dedicated AI Video style with animated Lakshay & Claude characters in a dark navy low-poly studio, yellow taped sticker headlines, and 2–4 word yellow captions.",
+  "palette": {
+    "bg": "#0c1c36",
+    "primaryText": "#FFD400",
+    "accent": "#f97316",
+    "outline": "#000000",
+    "cardBg": "#13294b",
+    "cardText": "#FFD400",
+    "cardBorder": "#f97316"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "outline",
+    "captionPosition": "lower-third",
+    "captionSizePx": 54
+  },
+  "pacing": {
+    "hookDurationSec": 2,
+    "minShotSec": 1.5,
+    "maxShotSec": 3,
+    "punchIn": true,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "gemini-pack-3d",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "",
+  "audio": {
+    "maxSfx": 5,
+    "musicDuckVolume": 0.18
+  },
+  "rules": [
+    "Animated Lakshay & Claude characters only in a dark navy low-poly studio (never live photos)",
+    "Alternate foreground close-ups & two-shots with camera push-in on active speaker",
+    "Taped bold yellow sticker keyword headlines with thick dark outline and 2–4 word yellow captions"
+  ]
+}

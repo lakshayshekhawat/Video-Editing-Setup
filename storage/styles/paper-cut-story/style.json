@@ -1,0 +1,55 @@
+{
+  "id": "paper-cut-story",
+  "builtin": true,
+  "category": "paper-cut",
+  "mediaMode": "hybrid",
+  "name": "Paper-Cutout Scrapbook Story",
+  "description": "Multi-scene animated paper-cutout reels (gingham clipboard, sunburst swirls, crumpled kraft, graph paper, yellow arch) with kinetic text, paper props, optional photos/clips, and voiceover.",
+  "palette": {
+    "bg": "#f4efe6",
+    "primaryText": "#111827",
+    "accent": "#f97316",
+    "outline": "#ffffff",
+    "cardBg": "#fffdf9",
+    "cardText": "#111827",
+    "cardBorder": "#d6c8b6"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "paper-kinetic",
+    "captionPosition": "center",
+    "captionSizePx": 54
+  },
+  "pacing": {
+    "hookDurationSec": 2.2,
+    "minShotSec": 1.8,
+    "maxShotSec": 4.5,
+    "punchIn": false,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "paper-slide"
+  },
+  "cards": {
+    "variant": "paper-cut-story",
+    "types": [
+      "clipboard-note",
+      "sunburst-swirl",
+      "paper-grid-stamp",
+      "crumpled-kraft",
+      "arch-checkerboard",
+      "clothesline-frame"
+    ],
+    "position": "center"
+  },
+  "colorGrade": "eq=contrast=1.03:saturation=1.06:gamma=1.02",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.18
+  },
+  "rules": [
+    "Works with zero photos/clips using rotating textured paper scenes, cutout props, and kinetic typography",
+    "Optionally weave uploaded photos/clips into 2x2 photo grids or taped scrapbook frames",
+    "Never use AI-warped moving faces/bodies — keep optional characters as crisp paper-cutout stickers"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "vox-explainer",
+  "builtin": true,
+  "name": "Editorial Explainer",
+  "description": "Documentary paper aesthetic with warm cream cards, sky-blue & editorial red highlights, and story-driven pacing.",
+  "palette": {
+    "bg": "#17130e",
+    "primaryText": "#FFFFFF",
+    "accent": "#37BDF8",
+    "outline": "#17130e",
+    "cardBg": "#efe9dc",
+    "cardText": "#17130e",
+    "cardBorder": "#e23b2e"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": false,
+    "captionStyle": "pill",
+    "captionPosition": "lower-third",
+    "captionSizePx": 50
+  },
+  "pacing": {
+    "hookDurationSec": 2,
+    "minShotSec": 1.5,
+    "maxShotSec": 3.2,
+    "punchIn": true,
+    "photoMotion": "pan-right",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "clean-editorial",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.06:saturation=1.05:gamma=0.99",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.22
+  },
+  "rules": [
+    "Lead with a thesis hook card",
+    "Pair key numbers with crisp editorial stat cards"
+  ]
+}

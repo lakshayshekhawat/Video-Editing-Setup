@@ -1,0 +1,53 @@
+{
+  "id": "paper-grid-action",
+  "builtin": true,
+  "category": "standard",
+  "mediaMode": "media",
+  "name": "Paper Grid & Bold Captions",
+  "description": "Full-screen footage with cream paper-grid hook/stat cards, yellow marker highlights, and bold outlined captions.",
+  "palette": {
+    "bg": "#0b0d10",
+    "primaryText": "#FFFFFF",
+    "accent": "#FFD400",
+    "outline": "#000000",
+    "cardBg": "#efe9dc",
+    "cardText": "#17130e",
+    "cardBorder": "#f26a1b"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "outline",
+    "captionPosition": "lower-third",
+    "captionSizePx": 54
+  },
+  "pacing": {
+    "hookDurationSec": 1.8,
+    "minShotSec": 1.2,
+    "maxShotSec": 2.8,
+    "punchIn": true,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "paper-grid",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.12:saturation=1.22:gamma=0.97,unsharp=5:5:0.6",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.22
+  },
+  "rules": [
+    "Open with a 1.8s physical hook and paper-grid hook card",
+    "Keep footage full-screen 1080x1920 with subtle 5% punch-in on longer shots",
+    "Highlight 1 key word per caption line"
+  ]
+}

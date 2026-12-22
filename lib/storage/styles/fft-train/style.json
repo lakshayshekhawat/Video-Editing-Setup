@@ -1,0 +1,51 @@
+{
+  "id": "fft-train",
+  "builtin": true,
+  "name": "Training & Action",
+  "description": "Full-bleed punchy footage with cream paper hook/stat cards, orange accents, and bold yellow-highlighted captions.",
+  "palette": {
+    "bg": "#0b0d10",
+    "primaryText": "#FFFFFF",
+    "accent": "#FFD400",
+    "outline": "#000000",
+    "cardBg": "#efe9dc",
+    "cardText": "#17130e",
+    "cardBorder": "#f26a1b"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "outline",
+    "captionPosition": "lower-third",
+    "captionSizePx": 54
+  },
+  "pacing": {
+    "hookDurationSec": 1.8,
+    "minShotSec": 1.2,
+    "maxShotSec": 3,
+    "punchIn": true,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "paper-grid",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.12:saturation=1.25:gamma=0.97,unsharp=5:5:0.6",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.22
+  },
+  "rules": [
+    "Open with a 1.8s physical hook and paper hook card",
+    "Keep footage full-screen 1080x1920 with subtle 5% punch-in on longer shots",
+    "Highlight 1 yellow keyword per caption line"
+  ]
+}

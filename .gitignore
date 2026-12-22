@@ -1,0 +1,44 @@
+# Secrets — Gemini key lives here
+storage/config.json
+.env
+
+# Python env for voice cloning (rebuildable, several GB)
+.voice-clone-venv/
+__pycache__/
+*.pyc
+
+# Generated / user media (large, rebuildable or personal)
+storage/*
+!storage/styles/
+storage/styles/**
+!storage/styles/*/
+!storage/styles/*/style.json
+!storage/styles/*/tokens.css
+
+# Raw footage: keep scripts and notes, skip the video/audio/photos
+raw/**/*.mp4
+raw/**/*.MP4
+raw/**/*.mov
+raw/**/*.MOV
+raw/**/*.m4a
+raw/**/*.wav
+raw/**/*.mp3
+raw/**/*.jpg
+raw/**/*.JPG
+raw/**/*.jpeg
+raw/**/*.png
+
+node_modules/
+.playwright-mcp/
+*.log
+
+# Reference reels and media (large; keep notes and briefs only)
+refs/**/*.mp4
+refs/**/*.MP4
+refs/**/*.mov
+refs/**/*_contact.jpg
+lib/storage/_style_drafts/
+
+# Finished exports (personal output)
+final export/
+.impeccable/hook.cache.json

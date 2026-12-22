@@ -1,0 +1,13 @@
+/* Auto-generated style tokens for Dark Glass & Cyan */
+:root {
+  --style-bg: #040811;
+  --style-text: #FFFFFF;
+  --style-accent: #7dd3fc;
+  --style-outline: #000000;
+  --style-card-bg: rgba(10, 18, 32, 0.82);
+  --style-card-text: #FFFFFF;
+  --style-card-border: #7dd3fc;
+  --style-font-display: "Montserrat", "Montserrat", sans-serif;
+  --style-font-body: "Montserrat", "Montserrat", sans-serif;
+  --style-caption-size: 52px;
+}

@@ -1,0 +1,53 @@
+{
+  "id": "scrapbook-sticker-character",
+  "builtin": true,
+  "category": "standard",
+  "mediaMode": "character",
+  "name": "Scrapbook Sticker & Tape (Character)",
+  "description": "Uses your animated Lakshay character from the Gemini Pack on patterned paper backdrops with pink tape captions and coral headlines (no live photos).",
+  "palette": {
+    "bg": "#ebe5db",
+    "primaryText": "#2f231b",
+    "accent": "#e25845",
+    "outline": "#ffffff",
+    "cardBg": "#f2b5ae",
+    "cardText": "#2f231b",
+    "cardBorder": "#ffffff"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": true,
+    "captionStyle": "tape-top",
+    "captionPosition": "top",
+    "captionSizePx": 46
+  },
+  "pacing": {
+    "hookDurationSec": 1.8,
+    "minShotSec": 1.4,
+    "maxShotSec": 2.8,
+    "punchIn": false,
+    "photoMotion": "zoom-in",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "scrapbook-sticker-character",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.22
+  },
+  "rules": [
+    "Show only your animated character on patterned scrapbook paper (never combine with live photos)",
+    "Place short captions on pink masking-tape strips near the top",
+    "Use bold coral-red headlines with thick white sticker outlines"
+  ]
+}

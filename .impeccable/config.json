@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "public/index.html"
+        ],
+        "createdAt": "2026-12-22T12:30:30.145Z",
+        "reason": "Style-preview character imgs start hidden with no src; app.js sets src from the style blueprint before un-hiding them."
+      },
+      {
+        "rule": "overused-font",
+        "value": "montserrat",
+        "createdAt": "2026-12-22T16:00:45.127Z",
+        "reason": "Montserrat is the video caption font the renderer already bundles; offered as a caption option and used only in the caption sample, not the app UI (Manrope/Newsreader)."
+      }
+    ]
+  }
+}

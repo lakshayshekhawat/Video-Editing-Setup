@@ -1,0 +1,52 @@
+{
+  "id": "clean-creator-story",
+  "builtin": true,
+  "category": "standard",
+  "mediaMode": "media",
+  "name": "Clean Creator Story & Pills",
+  "description": "Bright editorial story style with clean borderless cards, rounded pill captions, and crisp ~1.5s cuts.",
+  "palette": {
+    "bg": "#14110f",
+    "primaryText": "#FFFFFF",
+    "accent": "#FF5FA2",
+    "outline": "#17130e",
+    "cardBg": "#FAF3EB",
+    "cardText": "#1C1917",
+    "cardBorder": "#C87D55"
+  },
+  "typography": {
+    "displayFont": "Montserrat",
+    "bodyFont": "Montserrat",
+    "uppercaseHeadlines": false,
+    "captionStyle": "pill",
+    "captionPosition": "lower-third",
+    "captionSizePx": 48
+  },
+  "pacing": {
+    "hookDurationSec": 1.6,
+    "minShotSec": 1,
+    "maxShotSec": 2.2,
+    "punchIn": true,
+    "photoMotion": "pan-right",
+    "transitionStyle": "hard-cut"
+  },
+  "cards": {
+    "variant": "clean-editorial",
+    "types": [
+      "hook",
+      "chapter",
+      "stat",
+      "takeaway"
+    ],
+    "position": "upper"
+  },
+  "colorGrade": "eq=contrast=1.06:saturation=1.14:gamma=1.01",
+  "audio": {
+    "maxSfx": 6,
+    "musicDuckVolume": 0.24
+  },
+  "rules": [
+    "Open with a direct story hook in the first 1.6s",
+    "Use clean pill captions and quick story-driven B-roll cuts"
+  ]
+}
